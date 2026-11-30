@@ -8,6 +8,13 @@
 | Sonde différentielle Elditest GE 8100 | Réduit la tension mesurée (×20 ou ×200) et isole l'oscilloscope du secteur ; ±700 V crête, CAT III 600 V |
 | Oscilloscope | Affiche la tension entre le fil pilote et le neutre |
 
+## Câblage du boîtier
+
+![Schéma du montage](../images/01-schema-montage.svg)
+
+- L'interrupteur coupe la phase de l'actionneur ; le voyant s'allume quand l'actionneur est alimenté.
+- La sortie FP de l'actionneur et le neutre arrivent sur deux bornes de mesure, où se branchent les pinces de la sonde.
+
 ## Branchement de la sonde
 
 | Pince | Borne du boîtier | Entrée de la sonde |
