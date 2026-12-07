@@ -1,46 +1,46 @@
-# Étape 9 — Réglage du Keysight et redémarrage du boîtier
+# Step 9 — Keysight oscilloscope and restart of the box
 
-Le 24/11, l'oscilloscope Siglent est remplacé par un Keysight EDUX1052A.
+On 2026-11-24, the Siglent oscilloscope is replaced by a Keysight EDUX1052A.
 
-## Réglages (Keysight EDUX1052A)
+## Settings (Keysight EDUX1052A)
 
-| Réglage | Commande | Valeur |
+| Setting | Command | Value |
 | --- | --- | --- |
-| Remise à zéro | Default Setup | Efface les réglages précédents (FFT active, 10 V/div, 2 s/div) |
-| Rapport de sonde | Touche 1 → Probe → bouton Entry | 200:1 (pas de 1-2-5 : 10, 20, 50, 100, 200) |
-| Échelle verticale | Bouton d'échelle de la voie 1 | 100 V/div |
-| Base de temps | Gros bouton Horizontal | 10 ms/div |
-| Déclenchement | Valeurs par défaut | Front montant sur CH1, 0 V, mode Auto |
+| Reset | Default Setup | Clears the previous settings (FFT on, 10 V/div, 2 s/div) |
+| Probe ratio | Key 1 → Probe → Entry knob | 200:1 (1-2-5 steps: 10, 20, 50, 100, 200) |
+| Vertical scale | Channel 1 scale knob | 100 V/div |
+| Time base | Large Horizontal knob | 10 ms/div |
+| Trigger | Default values | Rising edge on CH1, 0 V, Auto mode |
 
-Sur ce modèle, un seul jeu de boutons verticaux règle la voie sélectionnée.
+On this model, a single set of vertical knobs controls the selected channel.
 
-## Sonde éteinte ou allumée ?
+## Is the probe off or on?
 
-La sonde différentielle s'éteint seule au bout d'un moment. La trace permet de le voir :
+The differential probe switches itself off after a while. The trace shows it:
 
-| Trace | Signification |
+| Trace | Meaning |
 | --- | --- |
-| Trait parfaitement fin | Sonde éteinte |
-| Petite ondulation à 50 Hz, environ 50 V crête à crête | Sonde allumée, aucun signal sur le fil pilote (résidu) |
+| Perfectly thin line | Probe off |
+| Small 50 Hz ripple, about 50 V peak-to-peak | Probe on, no signal on the pilot wire (residual) |
 
-![Sonde éteinte : trait parfaitement fin](../images/09-sonde-eteinte.png)
+![Probe off: perfectly thin line](../images/09-probe-off.png)
 
-![Sonde allumée : résidu à 50 Hz](../images/09-sonde-allumee.png)
+![Probe on: 50 Hz residual](../images/09-probe-on.png)
 
-## Redémarrage du boîtier
+## Restart of the box
 
-Remis sous tension le matin, le boîtier refait un join. Live data montre :
+Powered on again in the morning, the box joins the network again. The network server shows:
 
-| Heure | Événement | Détail |
+| Time | Event | Details |
 | --- | --- | --- |
-| 09:19:46 | Join accepté | Nouvelle DevAddr : 260BC62D (260B0A5D la veille) |
-| 09:19:55 | Trame de test | SF12 |
-| 09:20:53 à 09:23:54 | 4 trames de test, une par minute | SF7 : l'ADR statique est appliqué |
-| 09:23:59 | Trame de vie | 3,344 V à vide ; 3,339 V en charge |
-| 09:24:05 | Trame de mesure | 20,31 °C ; 46,44 % |
+| 09:19:46 | Join accepted | New DevAddr: 260BC62D (260B0A5D the day before) |
+| 09:19:55 | Test frame | SF12 |
+| 09:20:53 to 09:23:54 | 4 test frames, one per minute | SF7: the static ADR is applied |
+| 09:23:59 | Keep-alive frame | 3.344 V idle; 3.339 V under load |
+| 09:24:05 | Measurement frame | 20.31 °C; 46.44 % |
 
-Chaque trame de test et la trame de vie ont reçu un downlink de TTN, en réponse à la demande d'heure du module. Ce redémarrage a donc coûté 6 des 10 downlinks que la politique d'usage de TTN autorise par jour.
+Each test frame and the keep-alive frame received a downlink from the network server, in response to the time request of the device. This restart therefore cost 6 downlinks: a large share of the daily allowance on networks that limit downlinks (10 per day on the public network used for the tests).
 
 ---
 
-[← Étape 8](08-correctif-decodeur.md) · [Retour au dossier ATIM](../README.md) · [Étape 10 : Confort −1 °C et Confort −2 °C →](10-confort-moins-1-et-2.md)
+[← Step 8](08-decoder-fix.md) · [Back to the ATIM folder](../README.md) · [Step 10: Comfort −1 °C and Comfort −2 °C →](10-comfort-minus-1-and-2.md)
