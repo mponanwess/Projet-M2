@@ -1,36 +1,36 @@
-# Étape 1 — Préparation du banc et sécurité
+# Step 1 — Test bench and safety
 
-## Banc de test
+## Test bench
 
-| Élément | Rôle |
+| Item | Role |
 | --- | --- |
-| Boîtier de test | Alimente l'actionneur en 230 V et donne accès au fil pilote et au neutre |
-| Sonde différentielle Elditest GE 8100 | Réduit la tension mesurée (×20 ou ×200) et isole l'oscilloscope du secteur ; ±700 V crête, CAT III 600 V |
-| Oscilloscope | Affiche la tension entre le fil pilote et le neutre |
+| Test box | Supplies the actuator with 230 V and gives access to the pilot wire and the neutral |
+| Elditest GE 8100 differential probe | Scales down the measured voltage (×20 or ×200) and isolates the oscilloscope from the mains; ±700 V peak, CAT III 600 V |
+| Oscilloscope | Displays the voltage between the pilot wire and the neutral |
 
-## Câblage du boîtier
+## Wiring of the test box
 
-![Schéma du montage](../images/01-schema-montage.svg)
+![Wiring diagram](../images/01-wiring-diagram.svg)
 
-- L'interrupteur coupe la phase de l'actionneur ; le voyant s'allume quand l'actionneur est alimenté.
-- La sortie FP de l'actionneur et le neutre arrivent sur deux bornes de mesure, où se branchent les pinces de la sonde.
+- The switch cuts the line (L) supply of the actuator; the indicator lights up when the actuator is powered.
+- The PW output of the actuator and the neutral are brought to two measurement terminals, where the probe clips are connected.
 
-## Branchement de la sonde
+## Probe connection
 
-| Pince | Borne du boîtier | Entrée de la sonde |
+| Clip | Box terminal | Probe input |
 | --- | --- | --- |
-| Noire | Fil pilote | + |
-| Jaune | Neutre | − |
+| Black | Pilot wire | + |
+| Yellow | Neutral | − |
 
-- Calibre de la sonde : ×200. Une sinusoïde de 230 V (±325 V crête) donne alors ±1,6 V en sortie.
-- Sur l'oscilloscope, le rapport de sonde doit être réglé sur 200:1, sinon les tensions affichées sont fausses.
+- Probe range: ×200. A 230 V sine wave (±325 V peak) then gives ±1.6 V at the output.
+- On the oscilloscope, the probe ratio must be set to 200:1, otherwise the displayed voltages are wrong.
 
-## Règles de sécurité
+## Safety rules
 
-- Le fil pilote est au potentiel du secteur : ne jamais utiliser une sonde d'oscilloscope classique, dont la masse est reliée à la terre.
-- Brancher et débrancher les pinces boîtier hors tension.
-- La sonde s'éteint seule au bout d'un moment : vérifier son voyant avant chaque mesure.
+- The pilot wire is at mains potential: never use a standard oscilloscope probe, whose ground is connected to earth.
+- Connect and disconnect the clips with the box powered off.
+- The probe switches itself off after a while: check its indicator light before each measurement.
 
 ---
 
-[← Étape 0](00-choix-et-cles.md) · [Retour au dossier ATIM](../README.md) · [Étape 2 : enregistrement sur TTN →](02-enregistrement-ttn.md)
+[← Step 0](00-actuator-and-keys.md) · [Back to the ATIM folder](../README.md) · [Step 2: registration on the network server →](02-network-server-registration.md)
