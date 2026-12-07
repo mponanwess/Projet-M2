@@ -1,37 +1,37 @@
-# Étape 7 — Mesure des ordres Confort, Éco, Hors gel et Arrêt
+# Step 7 — Measuring the Comfort, Eco, Frost protection and Off orders
 
-Chaque ordre est envoyé sur le FPort 1, puis le signal est mesuré entre le fil pilote et le neutre, avec les réglages de l'étape 5.
+Each order is sent on FPort 1, then the signal is measured between the pilot wire and the neutral, with the settings of step 5.
 
-| Ordre | Octets | Signal attendu | Mesure |
+| Order | Bytes | Expected signal | Measurement |
 | --- | --- | --- | --- |
-| Confort | `25 01` | Aucun signal | Résidu de 52 V crête à crête, 50 Hz |
-| Éco | `25 02` | Sinusoïde complète de 230 V | 684 V crête à crête, 50 Hz |
-| Hors gel | `25 03` | Alternances négatives seules | 356 V crête à crête, 50 Hz |
-| Arrêt | `25 04` | Alternances positives seules | 352 V crête à crête, 50 Hz |
+| Comfort | `25 01` | No signal | 52 V peak-to-peak residual, 50 Hz |
+| Eco | `25 02` | Full 230 V sine wave | 684 V peak-to-peak, 50 Hz |
+| Frost protection | `25 03` | Negative half-waves only | 356 V peak-to-peak, 50 Hz |
+| Off | `25 04` | Positive half-waves only | 352 V peak-to-peak, 50 Hz |
 
-## Remarques
+## Notes
 
-- 230 V efficaces correspondent à 650 V crête à crête. Les 684 V mesurés donnent environ 242 V efficaces : tension du réseau ce jour-là et précision de la sonde.
-- En Confort, la sortie n'est pas pilotée et, sans radiateur branché, elle reste en l'air : le résidu vient sans doute d'un couplage capacitif. Il n'apparaissait pas sur la trace de référence de l'étape 5.
+- 230 V RMS corresponds to 650 V peak-to-peak. The 684 V measured give about 242 V RMS: mains voltage on that day and probe accuracy.
+- In Comfort, the output is not driven and, with no heater connected, it is left floating: the residual probably comes from capacitive coupling. It did not appear on the reference trace of step 5.
 
-## Oscillogrammes
+## Oscilloscope traces
 
-### Confort (`25 01`)
+### Comfort (`25 01`)
 
-![Confort](../images/07-confort.png)
+![Comfort](../images/07-comfort.png)
 
-### Éco (`25 02`)
+### Eco (`25 02`)
 
-![Éco](../images/07-eco.png)
+![Eco](../images/07-eco.png)
 
-### Hors gel (`25 03`)
+### Frost protection (`25 03`)
 
-![Hors gel](../images/07-hors-gel.png)
+![Frost protection](../images/07-frost-protection.png)
 
-### Arrêt (`25 04`)
+### Off (`25 04`)
 
-![Arrêt](../images/07-arret.png)
+![Off](../images/07-off.png)
 
 ---
 
-[← Étape 6](06-downlinks-classe-c.md) · [Retour au dossier ATIM](../README.md) · [Étape 8 : correctif du décodeur →](08-correctif-decodeur.md)
+[← Step 6](06-downlinks-and-class-c.md) · [Back to the ATIM folder](../README.md) · [Step 8: decoder fix →](08-decoder-fix.md)
