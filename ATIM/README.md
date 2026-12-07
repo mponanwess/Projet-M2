@@ -1,13 +1,13 @@
-# Actionneur fil pilote ATIM ACW/LW8-PW sur The Things Network
+# Actionneur fil pilote ATIM ACW/LW8-PW
 
-Ce dossier décrit, étape par étape et dans l'ordre chronologique, la mise en œuvre d'un actionneur fil pilote LoRaWAN : enregistrement sur TTN, réception de ses mesures (uplinks), envoi d'ordres de chauffage (downlinks) et vérification de chaque ordre à l'oscilloscope.
+Ce dossier décrit, étape par étape et dans l'ordre chronologique, la mise en œuvre d'un actionneur fil pilote LoRaWAN : enregistrement, réception de ses mesures (uplinks), envoi d'ordres de chauffage (downlinks) et vérification de chaque ordre à l'oscilloscope.
 
 ## Matériel
 
 | Élément | Modèle |
 | --- | --- |
 | Actionneur fil pilote LoRaWAN | ATIM ACW/LW8-PW |
-| Réseau | The Things Network (The Things Stack Sandbox, cluster eu1) |
+| Réseau de test | The Things Network (The Things Stack Sandbox, cluster eu1) |
 | Passerelle | Passerelle LoRaWAN du laboratoire |
 | Sonde différentielle | Elditest GE 8100 (×20 / ×200) |
 | Oscilloscopes | Siglent SDS1202X-E (23/11), Keysight EDUX1052A (24/11) |
@@ -16,7 +16,7 @@ Ce dossier décrit, étape par étape et dans l'ordre chronologique, la mise en 
 
 - `docs/` : une page par étape ;
 - `images/` : photos des écrans d'oscilloscope ;
-- `codec/` : les trois versions du décodeur TTN (codec ATIM allégé, puis corrigé).
+- `codec/` : les trois versions du décodeur (codec ATIM allégé, puis corrigé).
 
 ## Sécurité
 
