@@ -1,52 +1,52 @@
-# Étape 10 — Ordres Confort −1 °C et Confort −2 °C
+# Step 10 — Comfort −1 °C and Comfort −2 °C orders
 
-## Signal attendu
+## Expected signal
 
-| Ordre | Octets | Signal sur le fil pilote |
+| Order | Bytes | Signal on the pilot wire |
 | --- | --- | --- |
-| Confort −1 °C | `25 05` | 230 V pendant 3 s, puis rien pendant 297 s (période de 5 min) |
-| Confort −2 °C | `25 06` | 230 V pendant 7 s, puis rien pendant 293 s (période de 5 min) |
+| Comfort −1 °C | `25 05` | 230 V for 3 s, then nothing for 297 s (5-min period) |
+| Comfort −2 °C | `25 06` | 230 V for 7 s, then nothing for 293 s (5-min period) |
 
-Une impulsion aussi courte et aussi rare ne se suit pas à 10 ms/div.
+Such a short and rare pulse cannot be followed at 10 ms/div.
 
-## Méthodes de capture essayées
+## Capture methods tried
 
-| Méthode | Résultat |
+| Method | Result |
 | --- | --- |
-| 10 ms/div, Run/Stop pendant l'impulsion | Fige 0,1 s de l'impulsion : on voit son contenu (sinusoïde complète, environ 700 V crête à crête), pas sa durée |
-| Single à 2 s/div ou 50 s/div | Peu fiable : l'acquisition dure jusqu'à plusieurs minutes et l'écran reste vide jusqu'à la fin ; une sonde qui s'éteint ou un réglage modifié entre-temps fait tout perdre |
-| Mode Roll à 5 s/div (Acquire → Time Mode → Roll) | Fonctionne : le signal défile en direct sur 50 s, et Run/Stop fige l'écran quand le bloc est visible |
+| 10 ms/div, Run/Stop during the pulse | Freezes 0.1 s of the pulse: shows its content (full sine wave, about 700 V peak-to-peak), not its duration |
+| Single at 2 s/div or 50 s/div | Unreliable: the acquisition lasts up to several minutes and the screen stays empty until the end; a probe switching off or a setting changed in the meantime loses everything |
+| Roll mode at 5 s/div (Acquire → Time Mode → Roll) | Works: the signal scrolls live over 50 s, and Run/Stop freezes the screen when the block is visible |
 
-## Résultats (mode Roll, 5 s/div, 100 V/div)
+## Results (Roll mode, 5 s/div, 100 V/div)
 
-| Ordre | Largeur du bloc | Durée | Heure observée |
+| Order | Block width | Duration | Time observed |
 | --- | --- | --- | --- |
-| Confort −1 °C | 0,6 carreau | Environ 3 s | Vers 10:06:20 |
-| Confort −2 °C | 1,5 carreau | Environ 7 s | Début vers 10:12:25 |
+| Comfort −1 °C | 0.6 division | About 3 s | Around 10:06:20 |
+| Comfort −2 °C | 1.5 divisions | About 7 s | Start around 10:12:25 |
 
-Le bloc fait 7 carreaux de haut (environ 700 V crête à crête) : pendant l'impulsion, le fil pilote reçoit le signal Éco.
+The block is 7 divisions high (about 700 V peak-to-peak): during the pulse, the pilot wire carries the Eco signal.
 
 ## Observations
 
-- Le premier créneau arrive une dizaine de secondes après l'ordre : `25 06` est accepté à 10:12:14, et l'impulsion commence vers 10:12:25.
-- Tout indique que chaque nouvel ordre relance le cycle de 5 minutes. Le `25 05` renvoyé six fois entre 09:37 et 09:56 a coûté six downlinks et repoussé l'impulsion suivante : un ordre accepté (`06 00`) ne doit pas être renvoyé.
-- L'impulsion de 10:06:20 arrive environ 10 minutes, soit deux périodes, après le dernier `25 05` (09:56:19).
-- Les heures sont lues sur les photos de l'écran, à quelques secondes près.
+- The first pulse comes about ten seconds after the order: `25 06` is accepted at 10:12:14, and the pulse starts around 10:12:25.
+- Everything suggests that each new order restarts the 5-minute cycle. The `25 05` sent six times between 09:37 and 09:56 cost six downlinks and delayed the next pulse: an accepted order (`06 00`) must not be sent again.
+- The pulse at 10:06:20 comes about 10 minutes, i.e. two periods, after the last `25 05` (09:56:19).
+- Times are read from the photos of the screen, to within a few seconds.
 
-## Oscillogrammes
+## Oscilloscope traces
 
-### Contenu d'une impulsion (10 ms/div)
+### Content of a pulse (10 ms/div)
 
-![Impulsion figée à 10 ms/div : sinusoïde complète](../images/10-impulsion-10ms.png)
+![Pulse frozen at 10 ms/div: full sine wave](../images/10-pulse-10ms.png)
 
-### Confort −1 °C (mode Roll, 5 s/div)
+### Comfort −1 °C (Roll mode, 5 s/div)
 
-![Confort −1 °C : bloc d'environ 3 s](../images/10-confort-moins-1.png)
+![Comfort −1 °C: block of about 3 s](../images/10-comfort-minus-1.png)
 
-### Confort −2 °C (mode Roll, 5 s/div)
+### Comfort −2 °C (Roll mode, 5 s/div)
 
-![Confort −2 °C : bloc d'environ 7 s](../images/10-confort-moins-2.png)
+![Comfort −2 °C: block of about 7 s](../images/10-comfort-minus-2.png)
 
 ---
 
-[← Étape 9](09-oscilloscope-keysight.md) · [Retour au dossier ATIM](../README.md) · [Étape 11 : calendrier et réglages →](11-calendrier-et-reglages.md)
+[← Step 9](09-keysight-oscilloscope.md) · [Back to the ATIM folder](../README.md) · [Step 11: calendar and settings →](11-calendar-and-settings.md)
