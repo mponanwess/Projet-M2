@@ -1,48 +1,47 @@
-# Étape 6 — Premiers downlinks : blocage, classe C et ADR statique
+# Step 6 — First downlinks: blocked queue, class C and static ADR
 
-## Envoi d'un downlink
+## Sending a downlink
 
-Console TTN → end device → **Messaging** → **Schedule downlink** :
+From the network server, a downlink is scheduled for the end device:
 
-| Champ | Valeur |
+| Field | Value |
 | --- | --- |
-| FPort | 1 (les uplinks arrivent sur le FPort 5) |
-| Payload type | Bytes |
-| Bytes | `25 02` (mode Éco) |
+| FPort | 1 (uplinks arrive on FPort 5) |
+| Payload | Bytes `25 02` (Eco mode) |
 
-## Problème : downlinks bloqués
+## Problem: blocked downlinks
 
-| Heure | Downlink | Ce qu'affiche Live data |
+| Time | Downlink | What the network server showed |
 | --- | --- | --- |
-| 11:20:57 | `25 02` (Éco) | « Receive downlink data message », mais aucun « Schedule data downlink for transmission » |
-| 11:38:21 | `25 01` (Confort) | Même chose : l'ordre reste dans la file d'attente |
+| 11:20:57 | `25 02` (Eco) | Downlink received by the network server, but never scheduled for transmission |
+| 11:38:21 | `25 01` (Comfort) | Same: the order stays in the downlink queue |
 
-Redémarrer le boîtier débloquait la file d'attente, mais ce n'était qu'un contournement.
+Restarting the box released the queue, but this was only a workaround.
 
 ## Causes
 
-1. **Classe C non déclarée** : la case « Supports class C » n'était pas cochée. TTN traitait le module comme un équipement de classe A et attendait un uplink pour lui transmettre le downlink.
-2. **ADR dynamique** : TTN envoyait des commandes LinkADRReq. Le module n'y répond qu'à son uplink suivant, et TTN retient les downlinks tant qu'une commande MAC attend sa réponse.
+1. **Class C not declared**: class C support was not enabled for the end device. The network server treated the device as class A and waited for an uplink to deliver the downlink.
+2. **Dynamic ADR**: the network server was sending LinkADRReq commands. The device answers them only in its next uplink, and the network server holds the downlinks while a MAC command is waiting for its answer.
 
 ## Solution
 
-Settings → **Network layer**, après avoir rechargé la page (une page restée ouverte peut afficher d'anciens réglages) :
+In the network settings of the end device (reload the page first: a page left open may show outdated settings):
 
-| Réglage | Valeur |
+| Setting | Value |
 | --- | --- |
-| Supports class C | Coché |
+| Class C support | Enabled |
 | Class C timeout | 300 s |
-| ADR | Static mode |
-| Data rate index | 5 (SF7BW125) |
+| ADR | Static |
+| Data rate | DR5 (SF7BW125) |
 | TX power index | 0 |
-| Nombre de transmissions | 1 |
+| Number of transmissions | 1 |
 
-Enregistrer, puis redémarrer le module une fois.
+Save, then restart the device once.
 
-## Résultat
+## Result
 
-Le downlink part dans la seconde, et le module répond `06 00` environ une seconde plus tard. Le décodage de cette réponse fait l'objet de l'étape 8.
+The downlink is sent within a second, and the device answers `06 00` about one second later. Decoding this answer is the subject of step 8.
 
 ---
 
-[← Étape 5](05-oscilloscope-siglent.md) · [Retour au dossier ATIM](../README.md) · [Étape 7 : mesure des quatre ordres →](07-quatre-ordres.md)
+[← Step 5](05-siglent-oscilloscope.md) · [Back to the ATIM folder](../README.md) · [Step 7: measuring the four orders →](07-four-orders.md)
