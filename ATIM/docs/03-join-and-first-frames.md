@@ -1,37 +1,37 @@
-# Étape 3 — Join et premières trames
+# Step 3 — Join and first frames
 
 ## Join (OTAA)
 
-À la mise sous tension, le module envoie une demande de join. Dans Live data, TTN affiche :
+When powered on, the device sends a join request. The exchange is as follows:
 
-| Événement Live data | Signification |
+| Step | Meaning |
 | --- | --- |
-| Accept join-request | TTN accepte la demande et attribue une adresse réseau (DevAddr) |
-| Forward join-accept message | La réponse part vers le module, par la passerelle |
-| Forward uplink data message | Une trame montante est reçue |
+| Join request | The device asks to join the network |
+| Join accept | The network server accepts the request, assigns a network address (DevAddr) and sends its answer to the device through the gateway |
+| First uplink | The device sends its first frame, encrypted with the new session keys |
 
-## Rythme des premières trames
+## Timing of the first frames
 
-| Moment | Trame | En-tête |
+| When | Frame | Header |
 | --- | --- | --- |
-| Pendant environ 5 min après le join | Trame de test, une par minute | `85` |
-| Ensuite | Trame de vie (tensions du module) | `81` |
-| Ensuite | Trame de mesure (température, humidité) | `A0` |
+| For about 5 min after the join | Test frame, one per minute | `85` |
+| Then | Keep-alive frame (supply voltages of the device) | `81` |
+| Then | Measurement frame (temperature, humidity) | `A0` |
 
-Chaque trame de test et de vie contient une demande d'heure (DeviceTimeReq) : TTN y répond par un downlink.
+Each test frame and keep-alive frame carries a time request (DeviceTimeReq MAC command): the network server answers each one with a downlink.
 
-## Décodage à la main
+## Manual decoding
 
-Trame de test reçue sur le FPort 5 : `85 08 08 BA 09 13 0E`
+Test frame received on FPort 5: `85 08 08 BA 09 13 0E`
 
-| Octets | Signification |
+| Bytes | Meaning |
 | --- | --- |
-| `85` | En-tête : trame de test (bit 7 à 1 : format récent ATIM) |
-| `08` | Type de mesure : température |
-| `08 BA` | 0x08BA = 2234, soit 22,34 °C |
-| `09` | Type de mesure : humidité |
-| `13 0E` | 0x130E = 4878, soit 48,78 % |
+| `85` | Header: test frame (bit 7 set: current ATIM frame format) |
+| `08` | Measurement type: temperature |
+| `08 BA` | 0x08BA = 2234, i.e. 22.34 °C |
+| `09` | Measurement type: humidity |
+| `13 0E` | 0x130E = 4878, i.e. 48.78 % |
 
 ---
 
-[← Étape 2](02-enregistrement-ttn.md) · [Retour au dossier ATIM](../README.md) · [Étape 4 : décodeur TTN →](04-decodeur-ttn.md)
+[← Step 2](02-network-server-registration.md) · [Back to the ATIM folder](../README.md) · [Step 4: minified decoder →](04-minified-decoder.md)
