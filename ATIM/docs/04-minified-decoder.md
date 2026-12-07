@@ -46,8 +46,8 @@ In the codec test tool of the network server, enter a real frame: payload `85 08
 
 The labels are in French because this codec is ATIM's French version. Testing with an empty payload gives the error "Unknown frame type for payload 00": this is not a decoder fault.
 
-The three versions of the decoder are in [`codec/`](../codec/): v1 (this step), v2 (step 8) and v3 (step 11).
+The three versions of the decoder are in [`codec/`](../codec/): v1 (this step), v2 (step 7) and v3 (step 10).
 
 ---
 
-[← Step 3](03-join-and-first-frames.md) · [Back to the ATIM folder](../README.md) · [Step 5: Siglent oscilloscope →](05-siglent-oscilloscope.md)
+[← Step 3](03-join-and-first-frames.md) · [Back to the ATIM folder](../README.md) · [Step 5: first downlinks →](05-downlinks-and-class-c.md)

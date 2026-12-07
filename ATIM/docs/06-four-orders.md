@@ -1,6 +1,6 @@
-# Step 7 — Measuring the Comfort, Eco, Frost protection and Off orders
+# Step 6 — Measuring the Comfort, Eco, Frost protection and Off orders
 
-Each order is sent on FPort 1, then the signal is measured between the pilot wire and the neutral, with the settings of step 5.
+Each order is sent on FPort 1, then the signal is measured between the pilot wire and the neutral, with the [Siglent oscilloscope settings](../miscellaneous/siglent-oscilloscope.md).
 
 | Order | Bytes | Expected signal | Measurement |
 | --- | --- | --- | --- |
@@ -12,26 +12,26 @@ Each order is sent on FPort 1, then the signal is measured between the pilot wir
 ## Notes
 
 - 230 V RMS corresponds to 650 V peak-to-peak. The 684 V measured give about 242 V RMS: mains voltage on that day and probe accuracy.
-- In Comfort, the output is not driven and, with no heater connected, it is left floating: the residual probably comes from capacitive coupling. It did not appear on the reference trace of step 5.
+- In Comfort, the output is not driven and, with no heater connected, it is left floating: the residual probably comes from capacitive coupling. It did not appear on the [reference trace](../miscellaneous/siglent-oscilloscope.md#reference-trace) taken before the first order.
 
 ## Oscilloscope traces
 
 ### Comfort (`25 01`)
 
-![Comfort](../images/07-comfort.png)
+![Comfort](../images/06-comfort.png)
 
 ### Eco (`25 02`)
 
-![Eco](../images/07-eco.png)
+![Eco](../images/06-eco.png)
 
 ### Frost protection (`25 03`)
 
-![Frost protection](../images/07-frost-protection.png)
+![Frost protection](../images/06-frost-protection.png)
 
 ### Off (`25 04`)
 
-![Off](../images/07-off.png)
+![Off](../images/06-off.png)
 
 ---
 
-[← Step 6](06-downlinks-and-class-c.md) · [Back to the ATIM folder](../README.md) · [Step 8: decoder fix →](08-decoder-fix.md)
+[← Step 5](05-downlinks-and-class-c.md) · [Back to the ATIM folder](../README.md) · [Step 7: decoder fix →](07-decoder-fix.md)

@@ -1,4 +1,4 @@
-# Step 8 — Decoder fix for the `06 00` response
+# Step 7 — Decoder fix for the `06 00` response
 
 ## Problem
 
@@ -50,4 +50,4 @@ The first byte indicates a response to a configuration frame. The following byte
 
 ---
 
-[← Step 7](07-four-orders.md) · [Back to the ATIM folder](../README.md) · [Step 9: Keysight oscilloscope →](09-keysight-oscilloscope.md)
+[← Step 6](06-four-orders.md) · [Back to the ATIM folder](../README.md) · [Step 8: restart of the box →](08-box-restart.md)

@@ -1,8 +1,8 @@
-# Step 11 — Decoder v3, calendar and uplink settings
+# Step 10 — Decoder v3, calendar and uplink settings
 
 ## Decoder v3
 
-The decoder is extended before the next downlinks. The configuration readback (step 12) answers with a command frame, expected with header `07` instead of `87`. With timestamping, a response would also have bit 6 set (`46`, `47`, `48`).
+The decoder is extended before the next downlinks. The configuration readback (step 11) answers with a command frame, expected with header `07` instead of `87`. With timestamping, a response would also have bit 6 set (`46`, `47`, `48`).
 
 ```js
 function decodeUplink(input) {
@@ -66,16 +66,16 @@ At 50 s/div, the Peak Detect mode (Acquire → Acq Mode) keeps the minimum and m
 
 ### Switch to Eco when the downlink is received
 
-![Residual, then full Eco band from 10:24:35](../images/11-calendar-eco.png)
+![Residual, then full Eco band from 10:24:35](../images/10-calendar-eco.png)
 
 The thin gap around 10:24:55 is the probe switching off.
 
 ### Switch to Comfort around 10:41
 
-![Eco until around 10:41, then Comfort residual](../images/11-calendar-comfort.png)
+![Eco until around 10:41, then Comfort residual](../images/10-calendar-comfort.png)
 
 The gap around 10:39 probably also comes from the probe.
 
 ---
 
-[← Step 10](10-comfort-minus-1-and-2.md) · [Back to the ATIM folder](../README.md) · [Step 12: configuration readback →](12-configuration-readback.md)
+[← Step 9](09-comfort-minus-1-and-2.md) · [Back to the ATIM folder](../README.md) · [Step 11: configuration readback →](11-configuration-readback.md)

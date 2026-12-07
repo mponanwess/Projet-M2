@@ -1,4 +1,4 @@
-# Step 6 — First downlinks: blocked queue, class C and static ADR
+# Step 5 — First downlinks: blocked queue, class C and static ADR
 
 ## Sending a downlink
 
@@ -40,8 +40,8 @@ Save, then restart the device once.
 
 ## Result
 
-The downlink is sent within a second, and the device answers `06 00` about one second later. Decoding this answer is the subject of step 8.
+The downlink is sent within a second, and the device answers `06 00` about one second later. Decoding this answer is the subject of step 7.
 
 ---
 
-[← Step 5](05-siglent-oscilloscope.md) · [Back to the ATIM folder](../README.md) · [Step 7: measuring the four orders →](07-four-orders.md)
+[← Step 4](04-minified-decoder.md) · [Back to the ATIM folder](../README.md) · [Step 6: measuring the four orders →](06-four-orders.md)

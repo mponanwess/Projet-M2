@@ -1,4 +1,4 @@
-# Step 5 — Setting up the Siglent oscilloscope
+# Siglent oscilloscope settings
 
 ## Settings (Siglent SDS1202X-E)
 
@@ -19,8 +19,8 @@ With no voltage on the pilot wire, no edge crosses 40 V: the status alternates b
 
 Before the first order, the trace is flat: 8 V Pk-Pk, i.e. measurement noise.
 
-![Siglent set up, before the first order](../images/05-siglent-reference.png)
+![Siglent set up, before the first order](images/siglent-reference.png)
 
 ---
 
-[← Step 4](04-minified-decoder.md) · [Back to the ATIM folder](../README.md) · [Step 6: first downlinks →](06-downlinks-and-class-c.md)
+[Back to the ATIM folder](../README.md)

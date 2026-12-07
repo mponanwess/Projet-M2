@@ -12,4 +12,4 @@ The actuator joins the network in OTAA (*Over-The-Air Activation*). It needs thr
 
 ---
 
-[Back to the ATIM folder](../README.md) · [Step 1: test bench and safety →](01-banc-et-securite.md)
+[Back to the ATIM folder](../README.md) · [Step 1: test bench and safety →](01-test-bench-and-safety.md)

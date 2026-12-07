@@ -1,4 +1,4 @@
-# Step 10 — Comfort −1 °C and Comfort −2 °C orders
+# Step 9 — Comfort −1 °C and Comfort −2 °C orders
 
 ## Expected signal
 
@@ -37,16 +37,16 @@ The block is 7 divisions high (about 700 V peak-to-peak): during the pulse, the 
 
 ### Content of a pulse (10 ms/div)
 
-![Pulse frozen at 10 ms/div: full sine wave](../images/10-pulse-10ms.png)
+![Pulse frozen at 10 ms/div: full sine wave](../images/09-pulse-10ms.png)
 
 ### Comfort −1 °C (Roll mode, 5 s/div)
 
-![Comfort −1 °C: block of about 3 s](../images/10-comfort-minus-1.png)
+![Comfort −1 °C: block of about 3 s](../images/09-comfort-minus-1.png)
 
 ### Comfort −2 °C (Roll mode, 5 s/div)
 
-![Comfort −2 °C: block of about 7 s](../images/10-comfort-minus-2.png)
+![Comfort −2 °C: block of about 7 s](../images/09-comfort-minus-2.png)
 
 ---
 
-[← Step 9](09-keysight-oscilloscope.md) · [Back to the ATIM folder](../README.md) · [Step 11: calendar and settings →](11-calendar-and-settings.md)
+[← Step 8](08-box-restart.md) · [Back to the ATIM folder](../README.md) · [Step 10: calendar and settings →](10-calendar-and-settings.md)

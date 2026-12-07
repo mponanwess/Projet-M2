@@ -1,4 +1,4 @@
-# Step 12 — Configuration readback
+# Step 11 — Configuration readback
 
 ## Command sent at 10:43:27 (FPort 1)
 
@@ -21,7 +21,7 @@ This command must be sent alone, without any setting in the same frame.
 | 10:43:29 | `07 04 25 00 26 02 DE 07 00 24 42 4E 7F 01 03 DF …` | Modes and programs 1 to 5 |
 | 10:43:34 | `07 04 E3 07 00 1E 04 38 00 03 03 E4 07 00 1E 04 38 00 03 03` | Programs 6 and 7 |
 
-The `07` header, instead of `87`, confirms the shift expected in step 11: decoder v3 reads these frames without error.
+The `07` header, instead of `87`, confirms the shift expected in step 10: decoder v3 reads these frames without error.
 
 ## Configuration read back
 
@@ -32,7 +32,7 @@ The `07` header, instead of `87`, confirms the shift expected in step 11: decode
 | Program 1 | 09:40-09:50 UTC, every day, Comfort |
 | Programs 2 to 7 | Disabled (days = 0, default values `08:00-18:00;0;3`) |
 
-The configuration read back matches exactly the one sent in step 11.
+The configuration read back matches exactly the one sent in step 10.
 
 ## Notes
 
@@ -41,4 +41,4 @@ The configuration read back matches exactly the one sent in step 11.
 
 ---
 
-[← Step 11](11-calendar-and-settings.md) · [Back to the ATIM folder](../README.md) · [Step 13: review and outlook →](13-review-and-outlook.md)
+[← Step 10](10-calendar-and-settings.md) · [Back to the ATIM folder](../README.md) · [Appendix: command dictionary →](appendix-commands.md)

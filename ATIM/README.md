@@ -15,7 +15,8 @@ This folder describes, step by step and in chronological order, the commissionin
 
 - `docs/`: one page per step;
 - `images/`: photos of the oscilloscope screens and the wiring diagram;
-- `codec/`: the three versions of the decoder (ATIM codec, minified, then fixed).
+- `codec/`: the three versions of the decoder (ATIM codec, minified, then fixed) and the command dictionary (`commands.json`);
+- `miscellaneous/`: settings of the oscilloscopes used for the measurements.
 
 ## Safety
 
