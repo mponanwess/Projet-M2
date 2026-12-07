@@ -1,9 +1,9 @@
 /*
- * Codec ATIM ACW-PW (fil pilote), version allégée (minifiée) pour TTN - v2.
- * Source : https://github.com/ATIM-radiocommunication/atim-codecs
- *          fr/environnement/acw-pw/acw-pw-codec.js
- * Modifié le 23/11/2026 : la réponse « 06 xx » du module est décodée comme « 86 xx »
- * (réponse à une trame de configuration).
+ * ATIM ACW-PW codec (pilot wire), minified version - v2.
+ * Source: https://github.com/ATIM-radiocommunication/atim-codecs
+ *         fr/environnement/acw-pw/acw-pw-codec.js (French output)
+ * Modified on 2026-11-23: the "06 xx" response of the device is decoded
+ * as "86 xx" (response to a configuration frame).
  *
  * MIT License
  * 

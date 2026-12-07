@@ -1,51 +1,53 @@
-# Étape 8 — Correctif du décodeur pour la réponse `06 00`
+# Step 8 — Decoder fix for the `06 00` response
 
-## Problème
+## Problem
 
-Après chaque downlink de configuration (par exemple `25 02`), le module répond par un uplink `06 00` sur le FPort 5. Le décodeur v1 ne le reconnaît pas :
+After each configuration downlink (for example `25 02`), the device answers with a `06 00` uplink on FPort 5. Decoder v1 does not recognise it:
 
 ```json
 { "frame_type": "Type de trame inconnu", "errors": ["Unknown frame type for payload 0600"] }
 ```
 
-Le codec ATIM attend `86 00` : dans le format récent d'ATIM, le bit 7 de l'en-tête vaut 1. Le module envoie cette réponse avec le bit 7 à 0, et le codec la prend pour une trame d'un ancien produit.
+The ATIM codec expects `86 00`: in the current ATIM format, bit 7 of the header is set. The device sends this response with bit 7 cleared, and the codec takes it for a frame from an older product.
 
-## Correctif (v2)
+## Fix (v2)
 
-La fonction `decodeUplink` d'origine est renommée `decodeUplinkATIM`. Une nouvelle fonction `decodeUplink` relit l'en-tête `06` comme `86` avant d'appeler le codec ATIM :
+The original `decodeUplink` function is renamed `decodeUplinkATIM`. A new `decodeUplink` function reads the `06` header as `86` before calling the ATIM codec:
 
 ```js
 function decodeUplink(input) {
     var b = input && input.bytes;
     if (b && b.length > 0 && b[0] === 0x06) {
-        var copie = [];
-        for (var i = 0; i < b.length; i++) copie.push(b[i]);
-        copie[0] = 0x86;
-        return decodeUplinkATIM({ bytes: copie, fPort: input.fPort, variables: input.variables });
+        var copy = [];
+        for (var i = 0; i < b.length; i++) copy.push(b[i]);
+        copy[0] = 0x86;
+        return decodeUplinkATIM({ bytes: copy, fPort: input.fPort, variables: input.variables });
     }
     return decodeUplinkATIM(input);
 }
 ```
 
-Le fichier est ensuite minifié comme à l'étape 4 : [`acw-pw-codec-ttn-v2.js`](../codec/acw-pw-codec-ttn-v2.js), 30 496 octets. Les 23 exemples d'ATIM donnent toujours le même résultat.
+The file is then minified as in step 4: [`acw-pw-codec-v2.js`](../codec/acw-pw-codec-v2.js), 30,472 bytes. The 23 ATIM examples still give the same result.
 
-## Résultat
+## Result
 
-Avec le décodeur v2 installé dans TTN, la réponse se lit :
+With decoder v2 installed on the network server, the response reads:
 
 ```json
 { "frame_type": "Réponse à une trame de configuration", "configuration_acceptee": 1, "parametres_refuses": [] }
 ```
 
-## Lecture de la réponse
+The labels are in French because this codec is based on ATIM's French version.
 
-Le premier octet indique une réponse à une trame de configuration. Les octets suivants forment un masque des paramètres refusés, numérotés à partir de 1 dans l'ordre de la trame envoyée.
+## Reading the response
 
-| Réponse | Signification |
+The first byte indicates a response to a configuration frame. The following bytes form a mask of the rejected parameters, numbered from 1 in the order of the frame sent.
+
+| Response | Meaning |
 | --- | --- |
-| `06 00` | Tous les paramètres sont acceptés |
-| `06 05` | Paramètres 1 et 3 refusés (bits 0 et 2) |
+| `06 00` | All parameters are accepted |
+| `06 05` | Parameters 1 and 3 rejected (bits 0 and 2) |
 
 ---
 
-[← Étape 7](07-quatre-ordres.md) · [Retour au dossier ATIM](../README.md) · [Étape 9 : oscilloscope Keysight →](09-oscilloscope-keysight.md)
+[← Step 7](07-four-orders.md) · [Back to the ATIM folder](../README.md) · [Step 9: Keysight oscilloscope →](09-keysight-oscilloscope.md)
