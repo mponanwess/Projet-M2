@@ -1,15 +1,15 @@
-# Étape 0 — Choix de l'actionneur et obtention des clés
+# Step 0 — Choosing the actuator and getting the keys
 
-## Ce qu'il faut pour rejoindre le réseau
+## What the device needs to join the network
 
-L'actionneur rejoint le réseau en OTAA (*Over-The-Air Activation*). Il lui faut trois identifiants :
+The actuator joins the network in OTAA (*Over-The-Air Activation*). It needs three identifiers:
 
-| Identifiant | Rôle | Provenance |
+| Identifier | Role | Source |
 | --- | --- | --- |
-| DevEUI | Identifiant unique de l'équipement | Étiquette du module |
-| JoinEUI | Identifiant du serveur de jonction | Fabricant, via l'encadrant |
-| AppKey | Clé secrète (AES-128) dont dérivent les clés de session | Fabricant, via l'encadrant |
+| DevEUI | Unique identifier of the device | Device label |
+| JoinEUI (formerly AppEUI) | Identifier of the Join Server | Manufacturer, via the project supervisor |
+| AppKey | Secret AES-128 key from which the session keys are derived | Manufacturer, via the project supervisor |
 
 ---
 
-[Retour au dossier ATIM](../README.md) · [Étape 1 : préparation du banc et sécurité →](01-banc-et-securite.md)
+[Back to the ATIM folder](../README.md) · [Step 1: test bench and safety →](01-banc-et-securite.md)
