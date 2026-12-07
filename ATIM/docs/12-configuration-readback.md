@@ -1,44 +1,44 @@
-# Étape 12 — Relecture de la configuration
+# Step 12 — Configuration readback
 
-## Commande envoyée à 10:43:27 (FPort 1)
+## Command sent at 10:43:27 (FPort 1)
 
 `C1 0A 04 25 26 1E 1F 20 21 22 23 24`
 
-| Octets | Signification |
+| Bytes | Meaning |
 | --- | --- |
-| `C1` | Commande (sa longueur suit dans l'octet suivant) |
-| `0A` | Longueur : 10 octets |
-| `04` | Commande « lire des paramètres » |
-| `25 26` | Mode du fil pilote, mode par défaut du calendrier |
-| `1E` à `24` | Programmes 1 à 7 |
+| `C1` | Command (its length follows in the next byte) |
+| `0A` | Length: 10 bytes |
+| `04` | "Read parameters" command |
+| `25 26` | Pilot wire mode, calendar default mode |
+| `1E` to `24` | Programs 1 to 7 |
 
-Cette commande s'envoie seule, sans réglage dans la même trame.
+This command must be sent alone, without any setting in the same frame.
 
-## Réponse : deux trames d'en-tête `07`
+## Response: two frames with header `07`
 
-| Heure | Trame | Contenu |
+| Time | Frame | Content |
 | --- | --- | --- |
-| 10:43:29 | `07 04 25 00 26 02 DE 07 00 24 42 4E 7F 01 03 DF …` | Modes et programmes 1 à 5 |
-| 10:43:34 | `07 04 E3 07 00 1E 04 38 00 03 03 E4 07 00 1E 04 38 00 03 03` | Programmes 6 et 7 |
+| 10:43:29 | `07 04 25 00 26 02 DE 07 00 24 42 4E 7F 01 03 DF …` | Modes and programs 1 to 5 |
+| 10:43:34 | `07 04 E3 07 00 1E 04 38 00 03 03 E4 07 00 1E 04 38 00 03 03` | Programs 6 and 7 |
 
-L'en-tête `07`, au lieu de `87`, confirme le décalage prévu à l'étape 11 : le décodeur v3 lit ces trames sans erreur.
+The `07` header, instead of `87`, confirms the shift expected in step 11: decoder v3 reads these frames without error.
 
-## Configuration relue
+## Configuration read back
 
-| Paramètre | Valeur relue |
+| Parameter | Value read back |
 | --- | --- |
-| Mode du fil pilote | 0 : Calendrier |
-| Mode par défaut du calendrier | 2 : Éco |
-| Programme 1 | 09:40-09:50 UTC, tous les jours, Confort |
-| Programmes 2 à 7 | Désactivés (jours = 0, valeurs par défaut `08:00-18:00;0;3`) |
+| Pilot wire mode | 0: Calendar |
+| Calendar default mode | 2: Eco |
+| Program 1 | 09:40-09:50 UTC, every day, Comfort |
+| Programs 2 to 7 | Disabled (days = 0, default values `08:00-18:00;0;3`) |
 
-La configuration relue correspond exactement à celle envoyée à l'étape 11.
+The configuration read back matches exactly the one sent in step 11.
 
-## Remarques
+## Notes
 
-- Les réponses `06` et `07` ne sont pas horodatées, contrairement aux trames de mesure et de vie.
-- TTN a envoyé un downlink automatique juste après la première trame de réponse.
+- The `06` and `07` responses are not timestamped, unlike the measurement and keep-alive frames.
+- The network server sent an automatic downlink right after the first response frame.
 
 ---
 
-[← Étape 11](11-calendrier-et-reglages.md) · [Retour au dossier ATIM](../README.md) · [Étape 13 : bilan et perspectives →](13-bilan-perspectives.md)
+[← Step 11](11-calendar-and-settings.md) · [Back to the ATIM folder](../README.md) · [Step 13: review and outlook →](13-review-and-outlook.md)
